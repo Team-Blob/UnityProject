@@ -79,3 +79,5 @@ MonoBehaviour:
   displayName: Grass
   hudBackgroundColor: {r: 0.35267818, g: 0.72327036, b: 0.19787577, a: 1}
   animationProfile: {fileID: 11400000, guid: 2e7bbfefc37510940aaaf3c6812a88c3, type: 2}
+  jumpClip: {fileID: 8300000, guid: c22a05db163643f9b7e1ae3e4b9ea4d5, type: 3}
+  jumpVolume: 1

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2755770937812456027}
   - component: {fileID: 3919462985429024916}
   - component: {fileID: 8726125477625168721}
+  - component: {fileID: 2106583249861024870}
   m_Layer: 0
   m_Name: MedallionCollectible
   m_TagString: Untagged
@@ -175,3 +176,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2106583249861024870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7308791834847573059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047e54e407b843009e09b06435d29e6e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BlobGame.Audio.TriggerAudio
+  audioClip: {fileID: 8300000, guid: 1487856b15f74747a96b903e2a735846, type: 3}
+  volume: 1

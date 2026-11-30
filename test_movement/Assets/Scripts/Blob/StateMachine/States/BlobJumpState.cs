@@ -1,3 +1,5 @@
+using BlobGame.Audio;
+
 namespace BlobGame.Player.StateMachine.States
 {
     public sealed class BlobJumpState : BlobState
@@ -16,6 +18,11 @@ namespace BlobGame.Player.StateMachine.States
             jumpCutRequested = false;
             Blob.SetGravity(Blob.RiseGravityScale);
             Blob.SetVerticalVelocity(Blob.GetCurrentJumpSpeed());
+
+            // Read the active profile at takeoff; no audio state is cached on the player.
+            BlobMovementConfig profile = Blob.CurrentMovementConfig;
+            if (profile != null)
+                AudioManager.PlaySound(profile.JumpClip, profile.JumpVolume);
         }
 
         public override BlobState Tick(float deltaTime)
