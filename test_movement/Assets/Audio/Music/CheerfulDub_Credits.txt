@@ -1,0 +1,11 @@
+Cheerful Dub
+Composer: Pierre-Clément KERNEIS (pck404)
+Pack: Casual Gaming: Free Music Loop Pack 01, version 1.1.1
+Source: https://pck404.itch.io/casual-gaming-free-music-loop-pack-01
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original OGG loop file is unchanged. In TestScene_Helen and New Map, Unity plays it at
+0.95x speed with the corresponding pitch reduction, looping at volume 0.2.
+Include the composer, source, license link and modification notice when
+distributing a build or presentation using this music.

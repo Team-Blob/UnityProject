@@ -81,3 +81,5 @@ MonoBehaviour:
   animationProfile: {fileID: 11400000, guid: e164c88bfa1568c47a22c1c529365091, type: 2}
   jumpClip: {fileID: 8300000, guid: 93964f3e223045198c45bdbb8abb4a55, type: 3}
   jumpVolume: 1
+  landClip: {fileID: 8300000, guid: 0cd639580aed4fa4824d751e54077526, type: 3}
+  landVolume: 1

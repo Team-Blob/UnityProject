@@ -48,6 +48,9 @@ namespace BlobGame.Player
         [Tooltip("Sound played when this material starts a jump.")]
         [SerializeField] private AudioClip jumpClip;
         [SerializeField, Range(0f, 1f)] private float jumpVolume = 1f;
+        [Tooltip("Sound played when this material lands after being airborne.")]
+        [SerializeField] private AudioClip landClip;
+        [SerializeField, Range(0f, 1f)] private float landVolume = 1f;
 
         public float MoveSpeed => moveSpeed;
         public float AirControl => airControl;
@@ -70,6 +73,8 @@ namespace BlobGame.Player
         public BlobAnimationProfile AnimationProfile => animationProfile;
         public AudioClip JumpClip => jumpClip;
         public float JumpVolume => jumpVolume;
+        public AudioClip LandClip => landClip;
+        public float LandVolume => landVolume;
         
 
         public float EvaluateJumpSpeed(float weight) => jumpSpeedByWeight.Evaluate(weight);

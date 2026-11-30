@@ -1,3 +1,4 @@
+using BlobGame.Audio;
 using BlobGame.Player.StateMachine;
 using BlobGame.Player.StateMachine.States;
 using BlobGame.Player.PowerUps;
@@ -63,6 +64,7 @@ namespace BlobGame.Player
         private float airControlMultiplier = 1f;
         private float jumpSpeedMultiplier = 1f;
         private bool preserveGrappleMomentum;
+        private bool wasGroundedForAudio;
         private bool dashAvailable = true;
         private int movementProfileIndex = -1;
         private bool profileSwitchRequiresRelease;
@@ -204,6 +206,7 @@ namespace BlobGame.Player
         {
             LastGroundedPosition = transform.position;
             Sensors.Refresh();
+            wasGroundedForAudio = Sensors.IsGrounded;
             if (Sensors.IsGrounded)
                 LastGroundedPosition = transform.position;
 
@@ -219,6 +222,7 @@ namespace BlobGame.Player
 
             // Evaluate frame-based input and state transitions once per rendered frame.
             Sensors.Refresh();
+            UpdateLandingAudio();
             if (Sensors.IsGrounded && (!Sensors.IsOverlappingGround || !IsGrappling))
                 LastGroundedPosition = transform.position;
 
@@ -235,6 +239,20 @@ namespace BlobGame.Player
 
             stateMachine.Tick(Time.deltaTime);
             Animation?.TickVisuals();
+        }
+
+        /// <summary>Plays on ground contact even if an airborne Sprint remains the active state.</summary>
+        private void UpdateLandingAudio()
+        {
+            bool grounded = Sensors.IsGrounded;
+            if (grounded && !wasGroundedForAudio && Body.linearVelocity.y <= 0.05f)
+            {
+                BlobMovementConfig profile = CurrentMovementConfig;
+                if (profile != null)
+                    AudioManager.PlaySound(profile.LandClip, profile.LandVolume);
+            }
+
+            wasGroundedForAudio = grounded;
         }
 
         private void UpdateMovementProfileCycling()
