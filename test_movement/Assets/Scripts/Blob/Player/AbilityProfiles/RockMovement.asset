@@ -79,3 +79,5 @@ MonoBehaviour:
   displayName: Rock
   hudBackgroundColor: {r: 0.29411766, g: 0.29411766, b: 0.29411766, a: 1}
   animationProfile: {fileID: 11400000, guid: e164c88bfa1568c47a22c1c529365091, type: 2}
+  jumpClip: {fileID: 8300000, guid: 93964f3e223045198c45bdbb8abb4a55, type: 3}
+  jumpVolume: 1

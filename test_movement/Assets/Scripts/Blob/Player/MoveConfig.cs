@@ -44,6 +44,11 @@ namespace BlobGame.Player
         [Tooltip("Animation set used by this material/movement profile.")]
         [SerializeField] private BlobAnimationProfile animationProfile;
 
+        [Header("Audio")]
+        [Tooltip("Sound played when this material starts a jump.")]
+        [SerializeField] private AudioClip jumpClip;
+        [SerializeField, Range(0f, 1f)] private float jumpVolume = 1f;
+
         public float MoveSpeed => moveSpeed;
         public float AirControl => airControl;
         public float InputDeadZone => inputDeadZone;
@@ -63,6 +68,8 @@ namespace BlobGame.Player
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public Color HudBackgroundColor => hudBackgroundColor;
         public BlobAnimationProfile AnimationProfile => animationProfile;
+        public AudioClip JumpClip => jumpClip;
+        public float JumpVolume => jumpVolume;
         
 
         public float EvaluateJumpSpeed(float weight) => jumpSpeedByWeight.Evaluate(weight);
